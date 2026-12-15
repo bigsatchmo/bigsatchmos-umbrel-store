@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bigsatchmo-comfyui
 category: ai
 name: ComfyUI
-version: "cpu-20261207.9.1"
+version: "cpu-20261207.9.2"
 tagline: Node-based AI image generation, running on your CPU
 icon: https://avatars.githubusercontent.com/u/166579949
 description: >-
@@ -19,6 +19,8 @@ description: >-
 
 
   - SANA-Sprint-1.6B (recommended): 1024x1024 in 2 steps, about 1.5 minutes – best quality and fastest
+
+  - SANA-Sprint-Img2Img (experimental): changes an uploaded image by prompt with SANA-Sprint, faster than the DreamShaper variant
 
   - DreamShaper-XL-Lightning: 832x832, 4 steps, CFG 2, about 6 minutes – alternative style, supports negative prompts
 
@@ -52,6 +54,7 @@ description: >-
   Workflow-Leiste öffnen (Taste „w“), einen der mitgelieferten Workflows laden, Prompt eingeben und auf „Run“ klicken.
   Ungefähre Zeiten auf einem Intel Core i3-10110U: „SANA-Sprint-1.6B“ (empfohlen, 1024x1024 in 2 Schritten, ca. 1,5 Minuten – beste Qualität und am schnellsten),
   „DreamShaper-XL-Lightning“ (832x832, 4 Schritte, CFG 2, ca. 6 Minuten – anderer Stil, unterstützt negative Prompts)
+  „SANA-Sprint-Img2Img“ (experimentell, ändert ein hochgeladenes Bild per Prompt mit SANA-Sprint, schneller als die DreamShaper-Variante),
   „DreamShaper-XL-Img2Img“ (ändert ein hochgeladenes Bild per Prompt, z. B. Stil oder Jahreszeit, ca. 4 Minuten –
   gewünschtes Ergebnis beschreiben statt Anweisung geben; „denoise“ im KSampler bestimmt, wie stark: 0,4 leicht, 0,8 stark)
   und „DreamShaper-8-LCM-Draft“ (512x512, schnelle Entwürfe zum Ausprobieren von Prompts).
@@ -73,6 +76,7 @@ description: >-
   Apri la barra dei workflow (tasto "w"), carica uno dei workflow inclusi, inserisci il prompt e clicca su "Run".
   Tempi indicativi su un Intel Core i3-10110U: "SANA-Sprint-1.6B" (consigliato, 1024x1024 in 2 passi, circa 1,5 minuti – migliore qualità e più veloce),
   "DreamShaper-XL-Lightning" (832x832, 4 passi, CFG 2, circa 6 minuti – stile alternativo, supporta i prompt negativi)
+  "SANA-Sprint-Img2Img" (sperimentale, modifica un'immagine caricata tramite prompt con SANA-Sprint, più veloce della variante DreamShaper),
   "DreamShaper-XL-Img2Img" (modifica un'immagine caricata tramite prompt, ad es. stile o stagione, circa 4 minuti –
   descrivi il risultato desiderato invece di dare un ordine; "denoise" nel KSampler regola l'intensità: 0,4 leggera, 0,8 forte)
   e "DreamShaper-8-LCM-Draft" (512x512, bozze rapide per provare i prompt).
@@ -94,6 +98,7 @@ description: >-
   Abre la barra de workflows (tecla "w"), carga uno de los workflows incluidos, escribe tu prompt y haz clic en "Run".
   Tiempos aproximados en un Intel Core i3-10110U: "SANA-Sprint-1.6B" (recomendado, 1024x1024 en 2 pasos, unos 1,5 minutos – mejor calidad y el más rápido),
   "DreamShaper-XL-Lightning" (832x832, 4 pasos, CFG 2, unos 6 minutos – estilo alternativo, admite prompts negativos)
+  "SANA-Sprint-Img2Img" (experimental, modifica una imagen subida mediante un prompt con SANA-Sprint, más rápido que la variante DreamShaper),
   "DreamShaper-XL-Img2Img" (modifica una imagen subida mediante un prompt, p. ej. estilo o estación, unos 4 minutos –
   describe el resultado deseado en lugar de dar una orden; "denoise" en el KSampler regula la intensidad: 0,4 leve, 0,8 fuerte)
   y "DreamShaper-8-LCM-Draft" (512x512, borradores rápidos para probar prompts).
@@ -115,6 +120,7 @@ description: >-
   Ouvrez la barre des workflows (touche « w »), chargez l'un des workflows fournis, saisissez votre prompt et cliquez sur « Run ».
   Temps indicatifs sur un Intel Core i3-10110U : « SANA-Sprint-1.6B » (recommandé, 1024x1024 en 2 étapes, environ 1,5 minute – meilleure qualité et le plus rapide),
   « DreamShaper-XL-Lightning » (832x832, 4 étapes, CFG 2, environ 6 minutes – style alternatif, prend en charge les prompts négatifs)
+  « SANA-Sprint-Img2Img » (expérimental, modifie une image importée à l'aide d'un prompt avec SANA-Sprint, plus rapide que la variante DreamShaper),
   « DreamShaper-XL-Img2Img » (modifie une image importée à l'aide d'un prompt, par ex. style ou saison, environ 4 minutes –
   décrivez le résultat souhaité plutôt qu'une consigne ; « denoise » dans le KSampler règle l'intensité : 0,4 léger, 0,8 fort)
   et « DreamShaper-8-LCM-Draft » (512x512, brouillons rapides pour tester des prompts).
@@ -123,9 +129,8 @@ description: >-
   Les autres appareils du réseau (par ex. Open WebUI) accèdent à ComfyUI sans connexion via http://<umbrel-ip>:8189.
   N'exposez pas ce port sur Internet.
 releaseNotes: >-
-  SANA-Sprint 1.6B is now the recommended workflow: in our tests it was about twice as fast as DreamShaper XL at a higher resolution (1024x1024) and with clearly better image quality.
-  The DreamShaper XL workflow is back on quality settings (CFG 2 and the full SDXL VAE instead of the fast TAESD preview decoder), which makes it slower (about 6 minutes) but noticeably sharper.
-  New DreamShaper-XL-Img2Img workflow to change an existing image by prompt, also usable from Open WebUI's image editing.
+  New experimental SANA-Sprint-Img2Img workflow: change an existing image by prompt with the faster SANA-Sprint model.
+  "denoise" in the KSampler sets how much of the image changes.
 developer: Comfy Org
 website: https://www.comfy.org/
 dependencies: []

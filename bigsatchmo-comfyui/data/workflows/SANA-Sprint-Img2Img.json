@@ -1,0 +1,611 @@
+{
+  "id": "8b5c6d0a-573b-435d-954b-0a35d05c989b",
+  "revision": 0,
+  "last_node_id": 25,
+  "last_link_id": 41,
+  "nodes": [
+    {
+      "id": 2,
+      "type": "GemmaLoader",
+      "pos": [
+        468.1656799316406,
+        1070.545166015625
+      ],
+      "size": [
+        315,
+        106
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "GEMMA",
+          "type": "GEMMA",
+          "slot_index": 0,
+          "links": [
+            10,
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GemmaLoader",
+        "cnr_id": "ComfyUI_ExtraModels",
+        "ver": "92f556ed4d3bec1a3f16117d2de10f195c36d68e"
+      },
+      "widgets_values": [
+        "Efficient-Large-Model/gemma-2-2b-it",
+        "cpu",
+        "FP32"
+      ]
+    },
+    {
+      "id": 1,
+      "type": "VAEDecode",
+      "pos": [
+        1636.4532470703125,
+        606.2354736328125
+      ],
+      "size": [
+        200,
+        50
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 34
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            37
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.27"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 6,
+      "type": "GemmaTextEncode",
+      "pos": [
+        829.6780395507812,
+        1274.1309814453125
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "GEMMA",
+          "type": "GEMMA",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            36
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GemmaTextEncode",
+        "cnr_id": "ComfyUI_ExtraModels",
+        "ver": "92f556ed4d3bec1a3f16117d2de10f195c36d68e"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "Negative Prompt (ignored)"
+    },
+    {
+      "id": 9,
+      "type": "SanaCheckpointLoader",
+      "pos": [
+        493.737548828125,
+        687.6068115234375
+      ],
+      "size": [
+        315,
+        130
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            35
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SanaCheckpointLoader",
+        "cnr_id": "ComfyUI_ExtraModels",
+        "ver": "92f556ed4d3bec1a3f16117d2de10f195c36d68e"
+      },
+      "widgets_values": [
+        "Efficient-Large-Model/Sana_Sprint_1.6B_1024px",
+        "SanaSprint_1600M_P1_D20",
+        "FP32",
+        true
+      ]
+    },
+    {
+      "id": 20,
+      "type": "SaveImage",
+      "pos": [
+        1660.9478759765625,
+        727.8193969726562
+      ],
+      "size": [
+        513.6846923828125,
+        598.8845825195312
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 37
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "SANA-Sprint-Img2Img"
+      ]
+    },
+    {
+      "id": 10,
+      "type": "ExtraVAELoader",
+      "pos": [
+        1276.7528076171875,
+        1018.2510375976562
+      ],
+      "size": [
+        315,
+        106
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            2,
+            40
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ExtraVAELoader",
+        "cnr_id": "ComfyUI_ExtraModels",
+        "ver": "92f556ed4d3bec1a3f16117d2de10f195c36d68e"
+      },
+      "widgets_values": [
+        "mit-han-lab/dc-ae-f32c32-sana-1.1-diffusers",
+        "dcae-f32c32-sana-1.1-diffusers",
+        "FP32"
+      ]
+    },
+    {
+      "id": 17,
+      "type": "ScmModelSampling",
+      "pos": [
+        893.3164672851562,
+        610.3329467773438
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            28
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ScmModelSampling"
+      },
+      "widgets_values": [
+        4.5,
+        false
+      ]
+    },
+    {
+      "id": 7,
+      "type": "SanaTextEncode",
+      "pos": [
+        832.4186401367188,
+        1021.9381103515625
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "GEMMA",
+          "type": "GEMMA",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            31
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SanaTextEncode",
+        "cnr_id": "ComfyUI_ExtraModels",
+        "ver": "92f556ed4d3bec1a3f16117d2de10f195c36d68e"
+      },
+      "widgets_values": [
+        "oil painting of a wooden cabin by a lake on a sunny summer day, impressionist brush strokes"
+      ],
+      "title": "Positive Prompt"
+    },
+    {
+      "id": 19,
+      "type": "KSampler",
+      "pos": [
+        1270.6649169921875,
+        595.4799194335938
+      ],
+      "size": [
+        315,
+        262
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 28
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 31
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 36
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 41
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            34
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        0,
+        "randomize",
+        2,
+        1,
+        "scm",
+        "sgm_uniform",
+        0.6
+      ],
+      "title": "KSampler (denoise = strength of change)"
+    },
+    {
+      "id": 23,
+      "type": "LoadImage",
+      "pos": [
+        480,
+        820
+      ],
+      "size": [
+        315,
+        314
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            38
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "title": "Image to change (upload here)"
+    },
+    {
+      "id": 24,
+      "type": "ImageScaleToTotalPixels",
+      "pos": [
+        880,
+        760
+      ],
+      "size": [
+        315,
+        106
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 38
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            39
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScaleToTotalPixels"
+      },
+      "widgets_values": [
+        "lanczos",
+        1.0,
+        32
+      ]
+    },
+    {
+      "id": 25,
+      "type": "VAEEncode",
+      "pos": [
+        1000,
+        900
+      ],
+      "size": [
+        210,
+        46
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 39
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 40
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            41
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      2,
+      10,
+      0,
+      1,
+      1,
+      "VAE"
+    ],
+    [
+      10,
+      2,
+      0,
+      6,
+      0,
+      "GEMMA"
+    ],
+    [
+      11,
+      2,
+      0,
+      7,
+      0,
+      "GEMMA"
+    ],
+    [
+      28,
+      17,
+      0,
+      19,
+      0,
+      "MODEL"
+    ],
+    [
+      31,
+      7,
+      0,
+      19,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      34,
+      19,
+      0,
+      1,
+      0,
+      "LATENT"
+    ],
+    [
+      35,
+      9,
+      0,
+      17,
+      0,
+      "MODEL"
+    ],
+    [
+      36,
+      6,
+      0,
+      19,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      37,
+      1,
+      0,
+      20,
+      0,
+      "IMAGE"
+    ],
+    [
+      38,
+      23,
+      0,
+      24,
+      0,
+      "IMAGE"
+    ],
+    [
+      39,
+      24,
+      0,
+      25,
+      0,
+      "IMAGE"
+    ],
+    [
+      40,
+      10,
+      0,
+      25,
+      1,
+      "VAE"
+    ],
+    [
+      41,
+      25,
+      0,
+      19,
+      3,
+      "LATENT"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7627768444385488,
+      "offset": [
+        -469.3002701216284,
+        -478.2539864725517
+      ]
+    },
+    "frontendVersion": "1.21.6"
+  },
+  "version": 0.4
+}
