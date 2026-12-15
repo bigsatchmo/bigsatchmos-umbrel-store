@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bigsatchmo-comfyui
 category: ai
 name: ComfyUI
-version: "cpu-20261207.5"
+version: "cpu-20261207.6"
 tagline: Node-based AI image generation, running on your CPU
 icon: https://avatars.githubusercontent.com/u/166579949
 description: >-
@@ -21,8 +21,6 @@ description: >-
   - DreamShaper-XL-Lightning: 832x832, 4 steps, CFG 1 – recommended
 
   - DreamShaper-8-LCM-Draft: 512x512, 4 steps – several times faster, for trying out prompts
-
-  - DreamShaper-XL-Lightning-OpenVINO: experimental, uses Intel OpenVINO; the first run compiles the model and is slow
 
 
   All workflows use a fast preview VAE (TAESD). The bundled workflows are refreshed on every app start,
@@ -48,8 +46,8 @@ description: >-
   Beim ersten Start werden automatisch zwei Modelle heruntergeladen (zusammen ~9 GB, Fortschritt in den App-Logs):
   DreamShaper XL Lightning (beste Qualität) und DreamShaper 8 LCM (schnelle Entwürfe).
   Workflow-Leiste öffnen (Taste „w“), einen der mitgelieferten Workflows laden, Prompt eingeben und auf „Run“ klicken:
-  „DreamShaper-XL-Lightning“ (empfohlen, 832x832, 4 Schritte, CFG 1), „DreamShaper-8-LCM-Draft“ (512x512, mehrfach schneller,
-  zum Ausprobieren von Prompts) oder „DreamShaper-XL-Lightning-OpenVINO“ (experimentell mit Intel OpenVINO, der erste Lauf kompiliert und ist langsam).
+  „DreamShaper-XL-Lightning“ (empfohlen, 832x832, 4 Schritte, CFG 1) oder „DreamShaper-8-LCM-Draft“ (512x512, mehrfach schneller,
+  zum Ausprobieren von Prompts).
   Die mitgelieferten Workflows werden bei jedem App-Start aktualisiert – eigene Varianten unter anderem Namen speichern.
   Andere Geräte im Netzwerk (z. B. Open WebUI) erreichen ComfyUI ohne Login unter http://<umbrel-ip>:8189.
   Diesen Port nicht ins Internet freigeben.
@@ -66,8 +64,8 @@ description: >-
   Al primo avvio vengono scaricati automaticamente due modelli (~9 GB in totale, avanzamento nei log dell'app):
   DreamShaper XL Lightning (migliore qualità) e DreamShaper 8 LCM (bozze rapide).
   Apri la barra dei workflow (tasto "w"), carica uno dei workflow inclusi, inserisci il prompt e clicca su "Run":
-  "DreamShaper-XL-Lightning" (consigliato, 832x832, 4 passi, CFG 1), "DreamShaper-8-LCM-Draft" (512x512, molto più veloce,
-  per provare i prompt) oppure "DreamShaper-XL-Lightning-OpenVINO" (sperimentale con Intel OpenVINO, la prima esecuzione compila ed è lenta).
+  "DreamShaper-XL-Lightning" (consigliato, 832x832, 4 passi, CFG 1) oppure "DreamShaper-8-LCM-Draft" (512x512, molto più veloce,
+  per provare i prompt).
   I workflow inclusi vengono aggiornati a ogni avvio dell'app: salva le tue varianti con un altro nome.
   Gli altri dispositivi della rete (ad es. Open WebUI) raggiungono ComfyUI senza login su http://<umbrel-ip>:8189.
   Non esporre questa porta su Internet.
@@ -84,8 +82,8 @@ description: >-
   En el primer inicio se descargan automáticamente dos modelos (~9 GB en total, progreso en los registros de la app):
   DreamShaper XL Lightning (mejor calidad) y DreamShaper 8 LCM (borradores rápidos).
   Abre la barra de workflows (tecla "w"), carga uno de los workflows incluidos, escribe tu prompt y haz clic en "Run":
-  "DreamShaper-XL-Lightning" (recomendado, 832x832, 4 pasos, CFG 1), "DreamShaper-8-LCM-Draft" (512x512, varias veces más rápido,
-  para probar prompts) o "DreamShaper-XL-Lightning-OpenVINO" (experimental con Intel OpenVINO, la primera ejecución compila y es lenta).
+  "DreamShaper-XL-Lightning" (recomendado, 832x832, 4 pasos, CFG 1) o "DreamShaper-8-LCM-Draft" (512x512, varias veces más rápido,
+  para probar prompts).
   Los workflows incluidos se actualizan en cada inicio de la app: guarda tus variantes con otro nombre.
   Otros dispositivos de la red (p. ej. Open WebUI) acceden a ComfyUI sin inicio de sesión en http://<umbrel-ip>:8189.
   No expongas este puerto a Internet.
@@ -102,14 +100,14 @@ description: >-
   Au premier démarrage, deux modèles sont téléchargés automatiquement (~9 Go au total, progression dans les journaux de l'app) :
   DreamShaper XL Lightning (meilleure qualité) et DreamShaper 8 LCM (brouillons rapides).
   Ouvrez la barre des workflows (touche « w »), chargez l'un des workflows fournis, saisissez votre prompt et cliquez sur « Run » :
-  « DreamShaper-XL-Lightning » (recommandé, 832x832, 4 étapes, CFG 1), « DreamShaper-8-LCM-Draft » (512x512, plusieurs fois plus rapide,
-  pour tester des prompts) ou « DreamShaper-XL-Lightning-OpenVINO » (expérimental avec Intel OpenVINO, la première exécution compile et est lente).
+  « DreamShaper-XL-Lightning » (recommandé, 832x832, 4 étapes, CFG 1) ou « DreamShaper-8-LCM-Draft » (512x512, plusieurs fois plus rapide,
+  pour tester des prompts).
   Les workflows fournis sont mis à jour à chaque démarrage de l'app : enregistrez vos variantes sous un autre nom.
   Les autres appareils du réseau (par ex. Open WebUI) accèdent à ComfyUI sans connexion via http://<umbrel-ip>:8189.
   N'exposez pas ce port sur Internet.
 releaseNotes: >-
-  ComfyUI now really uses all 4 CPU threads: PyTorch was reset to 2 threads at startup despite OMP_NUM_THREADS.
-  A small helper now enforces the thread count before every image and logs it ("[cpu-threads]").
+  Removed the experimental Intel OpenVINO support and the CPU thread tweak: measured on an Intel i3-10110U, neither made image generation faster.
+  Leftover OpenVINO files, the OpenVINO workflow and the thread helper are cleaned up automatically on start.
 developer: Comfy Org
 website: https://www.comfy.org/
 dependencies: []

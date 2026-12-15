@@ -18,61 +18,22 @@ services:
       - "8189:8188"
     environment:
       CLI_ARGS: "--cpu --use-pytorch-cross-attention --preview-method auto"
-      # PyTorch defaults to one thread per physical core (2 on the i3-10110U).
-      # Use all 4 hyperthreads; compare time per image and revert if slower.
-      OMP_NUM_THREADS: "4"
-      # Enforced by the zz_cpu_threads helper below right before each sampling run,
-      # because something at startup resets PyTorch to 2 threads despite OMP_NUM_THREADS.
-      COMFY_CPU_THREADS: "4"
-      OPENVINO_NODE_REPO: https://github.com/openvino-dev-samples/comfyui_openvino.git
-      OPENVINO_NODE_COMMIT: ff731d2f473219cb4b35d0c0c3d1fec4a7c98b38
-      OPENVINO_VERSION: "2026.5.1"
-    # Optional OpenVINO setup (experimental), then the image's normal entrypoint.
-    # Any failure here only logs a warning; ComfyUI starts regardless.
+    # Removes leftovers of the OpenVINO / CPU-thread experiments (versions .3–.5;
+    # neither was faster on the i3-10110U), then starts the image's normal entrypoint.
     command:
       - bash
       - -c
       - |
-        export PIP_USER=true PIP_ROOT_USER_ACTION=ignore PATH="$$PATH:/root/.local/bin"
-        node_dir=/root/ComfyUI/custom_nodes/comfyui_openvino
-        (
-          set -e
-          if [ ! -d "$$node_dir/.git" ]; then
-            echo "[OpenVINO] Installing ComfyUI-OpenVINO node..."
-            mkdir -p /root/ComfyUI/custom_nodes
-            rm -rf "$$node_dir"
-            git clone -q "$$OPENVINO_NODE_REPO" "$$node_dir"
-            git -C "$$node_dir" checkout -q "$$OPENVINO_NODE_COMMIT"
-          fi
-          if ! python3 -c "import openvino, sys; sys.exit(openvino.__version__.split('-')[0] != '$$OPENVINO_VERSION')" 2>/dev/null; then
-            echo "[OpenVINO] Installing openvino==$$OPENVINO_VERSION (PyTorch stays pinned)..."
-            pip install -q -c /builder-scripts/constraints.txt "openvino==$$OPENVINO_VERSION"
-          fi
-          echo "[OpenVINO] Ready."
-        ) || echo "[OpenVINO] WARNING: setup failed, continuing without OpenVINO."
-        # Tiny helper node (loaded last): logs and enforces the PyTorch CPU thread count.
-        mkdir -p /root/ComfyUI/custom_nodes/zz_cpu_threads
-        cat > /root/ComfyUI/custom_nodes/zz_cpu_threads/__init__.py <<'PYEOF'
-        import logging, os, torch
-        import comfy.sample
-
-        _wanted = int(os.environ.get("COMFY_CPU_THREADS", "0") or 0)
-        logging.info("[cpu-threads] at startup: torch=%d interop=%d OMP_NUM_THREADS=%s cpus=%s",
-                     torch.get_num_threads(), torch.get_num_interop_threads(),
-                     os.environ.get("OMP_NUM_THREADS"), os.cpu_count())
-
-        _orig_sample = comfy.sample.sample
-
-        def _sample(*args, **kwargs):
-            before = torch.get_num_threads()
-            if _wanted > 0 and before != _wanted:
-                torch.set_num_threads(_wanted)
-            logging.info("[cpu-threads] sampling: torch threads %d -> %d", before, torch.get_num_threads())
-            return _orig_sample(*args, **kwargs)
-
-        comfy.sample.sample = _sample
-        NODE_CLASS_MAPPINGS = {}
-        PYEOF
+        for d in /root/ComfyUI/custom_nodes/comfyui_openvino /root/ComfyUI/custom_nodes/zz_cpu_threads \
+                 /root/ComfyUI/user/default/workflows/DreamShaper-XL-Lightning-OpenVINO.json \
+                 /root/.local/bin/benchmark_app /root/.local/bin/opt_in_out /root/.local/bin/ovc; do
+          if [ -e "$$d" ]; then rm -rf "$$d" && echo "[cleanup] removed $$d"; fi
+        done
+        for site in /root/.local/lib/python3*/site-packages; do
+          for pkg in "$$site"/openvino "$$site"/openvino-*.dist-info "$$site"/openvino_telemetry "$$site"/openvino_telemetry-*.dist-info; do
+            if [ -e "$$pkg" ]; then rm -rf "$$pkg" && echo "[cleanup] removed $$pkg"; fi
+          done
+        done
         exec bash /runner-scripts/entrypoint.sh
     volumes:
       - ${APP_DATA_DIR}/data/root:/root
@@ -136,7 +97,7 @@ services:
         # under a different name.
         WF=https://raw.githubusercontent.com/bigsatchmo/bigsatchmos-umbrel-store/main/bigsatchmo-comfyui/data/workflows
         mkdir -p /workflows
-        for wf in DreamShaper-XL-Lightning DreamShaper-XL-Lightning-OpenVINO DreamShaper-8-LCM-Draft; do
+        for wf in DreamShaper-XL-Lightning DreamShaper-8-LCM-Draft; do
           if curl -sSL --fail --retry 3 -o "/workflows/.$$wf.tmp" "$$WF/$$wf.json"; then
             mv "/workflows/.$$wf.tmp" "/workflows/$$wf.json"
             echo "Workflow $$wf: updated."
