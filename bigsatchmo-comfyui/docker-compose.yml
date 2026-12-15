@@ -28,7 +28,8 @@ services:
   # Downloads the default model once (resumable, checksum verified), then exits.
   model-downloader:
     image: curlimages/curl:8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93
-    user: "1000:1000"
+    # Runs as root: ComfyUI's first-start bundle copy makes models/checkpoints root-owned (755)
+    user: "0:0"
     restart: on-failure
     entrypoint: ["/bin/sh", "-c"]
     environment:
@@ -41,6 +42,11 @@ services:
         target="/checkpoints/$$MODEL_FILE"
         if [ -f "$$target" ]; then
           echo "Model $$MODEL_FILE already present, nothing to do."
+          exit 0
+        fi
+        if [ -f "$$target.part" ] && echo "$$MODEL_SHA256  $$target.part" | sha256sum -c - >/dev/null 2>&1; then
+          mv "$$target.part" "$$target"
+          echo "Found completed download, model ready. Refresh ComfyUI (press 'r')."
           exit 0
         fi
         echo "Downloading $$MODEL_FILE (~7 GB). This can take a while..."
