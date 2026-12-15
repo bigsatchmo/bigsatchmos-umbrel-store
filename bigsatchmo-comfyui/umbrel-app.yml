@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bigsatchmo-comfyui
 category: ai
 name: ComfyUI
-version: "cpu-20261207.8"
+version: "cpu-20261207.9"
 tagline: Node-based AI image generation, running on your CPU
 icon: https://avatars.githubusercontent.com/u/166579949
 description: >-
@@ -108,7 +108,8 @@ description: >-
   Les autres appareils du réseau (par ex. Open WebUI) accèdent à ComfyUI sans connexion via http://<umbrel-ip>:8189.
   N'exposez pas ce port sur Internet.
 releaseNotes: >-
-  Fixes the SANA-Sprint workflow failing at "Empty Sana Latent Image" with newer ComfyUI versions.
+  Fixes the SANA-Sprint workflow failing in the KSampler ("got multiple values for argument 'model_options'")
+  due to a conflict between the SANA extension and the bundled smZNodes extension.
 developer: Comfy Org
 website: https://www.comfy.org/
 dependencies: []

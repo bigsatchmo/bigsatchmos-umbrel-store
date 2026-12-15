@@ -78,6 +78,12 @@ services:
         patch("Sana/nodes.py", [
             ("device=self.device)", "device=getattr(self, 'device', 'cpu'))", 1),
         ])
+        # Pass model_options/seed by keyword: ComfyUI_smZNodes (bundled in the image) wraps
+        # sampling_function and would otherwise receive model_options twice
+        patch("Sana/sana_cfg_passthrough.py", [
+            ("self.original_sampling_function(model, x, timestep, uncond, cond, cond_scale, model_options, seed)",
+             "self.original_sampling_function(model, x, timestep, uncond, cond, cond_scale, model_options=model_options, seed=seed)", 1),
+        ])
         PYEOF
           echo "[SANA] Ready."
         ) || echo "[SANA] WARNING: ExtraModels setup failed, SANA-Sprint workflow will not work."
