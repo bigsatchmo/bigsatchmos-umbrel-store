@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bigsatchmo-comfyui
 category: ai
 name: ComfyUI
-version: "cpu-20261207.7"
+version: "cpu-20261207.8"
 tagline: Node-based AI image generation, running on your CPU
 icon: https://avatars.githubusercontent.com/u/166579949
 description: >-
@@ -108,8 +108,7 @@ description: >-
   Les autres appareils du réseau (par ex. Open WebUI) accèdent à ComfyUI sans connexion via http://<umbrel-ip>:8189.
   N'exposez pas ce port sur Internet.
 releaseNotes: >-
-  New experimental model: NVIDIA SANA-Sprint 1.6B generates 1024x1024 images in just 2 steps (workflow "SANA-Sprint-1.6B").
-  It needs an additional ~13 GB download (model, Gemma 2 text encoder and DC-AE VAE), which runs in the background after the update.
+  Fixes the SANA-Sprint workflow failing at "Empty Sana Latent Image" with newer ComfyUI versions.
 developer: Comfy Org
 website: https://www.comfy.org/
 dependencies: []

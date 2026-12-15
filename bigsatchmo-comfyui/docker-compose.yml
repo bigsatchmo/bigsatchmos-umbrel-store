@@ -49,21 +49,35 @@ services:
             git clone -q "$$EXTRAMODELS_REPO" "$$xm_dir"
             git -c safe.directory='*' -C "$$xm_dir" checkout -q "$$EXTRAMODELS_COMMIT"
           fi
-          python3 - "$$xm_dir/Gemma/nodes.py" <<'PYEOF'
-        import sys
-        path = sys.argv[1]
-        src = open(path).read()
-        if "model.safetensors.index.json" in src:
-            print("[SANA] Gemma loader already patched.")
-            sys.exit(0)
-        patched = src.replace(
-            "os.path.join(text_encoder_dir, 'model.safetensors')",
-            "os.path.join(text_encoder_dir, 'model.safetensors.index.json')", 1)
-        patched = patched.replace("from_pretrained(model_name", "from_pretrained(text_encoder_dir")
-        if patched.count("model.safetensors.index.json") != 1 or patched.count("from_pretrained(text_encoder_dir") != 2:
-            sys.exit("[SANA] Gemma loader patch did not apply")
-        open(path, "w").write(patched)
-        print("[SANA] Gemma loader patched to use local files.")
+          python3 - "$$xm_dir" <<'PYEOF'
+        import os, sys
+        xm = sys.argv[1]
+
+        def patch(rel, pairs):
+            path = os.path.join(xm, rel)
+            src = open(path, newline="").read()
+            out = src
+            for old, new, count in pairs:
+                if new in out:
+                    continue
+                if out.count(old) < count:
+                    sys.exit(f"[SANA] patch for {rel} did not apply: {old!r}")
+                out = out.replace(old, new, count)
+            if out != src:
+                open(path, "w", newline="").write(out)
+                print(f"[SANA] patched {rel}")
+
+        # Gemma loader: use the files fetched by model-downloader (no ~15 GB auto-download)
+        patch("Gemma/nodes.py", [
+            ("os.path.join(text_encoder_dir, 'model.safetensors')",
+             "os.path.join(text_encoder_dir, 'model.safetensors.index.json')", 1),
+            ("AutoTokenizer.from_pretrained(model_name)", "AutoTokenizer.from_pretrained(text_encoder_dir)", 1),
+            ("AutoModelForCausalLM.from_pretrained(model_name,", "AutoModelForCausalLM.from_pretrained(text_encoder_dir,", 1),
+        ])
+        # Newer ComfyUI's EmptyLatentImage no longer sets self.device
+        patch("Sana/nodes.py", [
+            ("device=self.device)", "device=getattr(self, 'device', 'cpu'))", 1),
+        ])
         PYEOF
           echo "[SANA] Ready."
         ) || echo "[SANA] WARNING: ExtraModels setup failed, SANA-Sprint workflow will not work."
