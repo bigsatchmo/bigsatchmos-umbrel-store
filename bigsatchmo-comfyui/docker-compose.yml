@@ -12,6 +12,10 @@ services:
     init: true
     restart: on-failure
     stop_grace_period: 1m
+    # Direct API access for other machines in the LAN (e.g. Open WebUI on another
+    # Umbrel). Bypasses Umbrel's login, so ComfyUI is reachable without auth here.
+    ports:
+      - "8189:8188"
     environment:
       CLI_ARGS: "--cpu --preview-method auto"
     volumes:
