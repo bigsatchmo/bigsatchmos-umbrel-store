@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bigsatchmo-comfyui
 category: ai
 name: ComfyUI
-version: "cpu-20261207.4"
+version: "cpu-20261207.5"
 tagline: Node-based AI image generation, running on your CPU
 icon: https://avatars.githubusercontent.com/u/166579949
 description: >-
@@ -108,10 +108,8 @@ description: >-
   Les autres appareils du réseau (par ex. Open WebUI) accèdent à ComfyUI sans connexion via http://<umbrel-ip>:8189.
   N'exposez pas ce port sur Internet.
 releaseNotes: >-
-  Faster defaults: the main workflow now uses 832x832, 4 steps and CFG 1 (skips the negative pass) with the fast TAESD VAE decoder.
-  New fast draft model DreamShaper 8 LCM (~2 GB download) with its own workflow.
-  Experimental Intel OpenVINO support (CPU) with a separate workflow; if OpenVINO cannot be set up, ComfyUI starts normally without it.
-  PyTorch cross attention is now enabled for faster sampling on CPU.
+  ComfyUI now really uses all 4 CPU threads: PyTorch was reset to 2 threads at startup despite OMP_NUM_THREADS.
+  A small helper now enforces the thread count before every image and logs it ("[cpu-threads]").
 developer: Comfy Org
 website: https://www.comfy.org/
 dependencies: []
