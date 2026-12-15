@@ -18,6 +18,9 @@ services:
       - "8189:8188"
     environment:
       CLI_ARGS: "--cpu --preview-method auto"
+      # PyTorch defaults to one thread per physical core (2 on the i3-10110U).
+      # Use all 4 hyperthreads; compare time per image and revert if slower.
+      OMP_NUM_THREADS: "4"
     volumes:
       - ${APP_DATA_DIR}/data/root:/root
       - ${APP_DATA_DIR}/data/models:/root/ComfyUI/models
