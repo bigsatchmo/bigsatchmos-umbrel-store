@@ -18,8 +18,13 @@ services:
       - "8189:8188"
     environment:
       CLI_ARGS: "--cpu --use-pytorch-cross-attention --preview-method auto"
-    # Removes leftovers of the OpenVINO / CPU-thread experiments (versions .3–.5;
-    # neither was faster on the i3-10110U), then starts the image's normal entrypoint.
+      # ComfyUI_ExtraModels (SANA-Sprint support), pinned
+      EXTRAMODELS_REPO: https://github.com/lawrence-cj/ComfyUI_ExtraModels.git
+      EXTRAMODELS_COMMIT: 09e895cf35384979e0bb9a1ea01fe8f3db913516
+    # 1. Removes leftovers of the OpenVINO / CPU-thread experiments (versions .3–.5).
+    # 2. Installs ComfyUI_ExtraModels for SANA-Sprint and patches its Gemma loader to use
+    #    the files fetched by model-downloader instead of downloading ~15 GB on first use.
+    # 3. Starts the image's normal entrypoint. Failures in 2. only log a warning.
     command:
       - bash
       - -c
@@ -34,6 +39,34 @@ services:
             if [ -e "$$pkg" ]; then rm -rf "$$pkg" && echo "[cleanup] removed $$pkg"; fi
           done
         done
+        xm_dir=/root/ComfyUI/custom_nodes/ComfyUI_ExtraModels
+        (
+          set -e
+          if [ "$$(git -c safe.directory='*' -C "$$xm_dir" rev-parse HEAD 2>/dev/null)" != "$$EXTRAMODELS_COMMIT" ]; then
+            echo "[SANA] Installing ComfyUI_ExtraModels..."
+            mkdir -p /root/ComfyUI/custom_nodes
+            rm -rf "$$xm_dir"
+            git clone -q "$$EXTRAMODELS_REPO" "$$xm_dir"
+            git -c safe.directory='*' -C "$$xm_dir" checkout -q "$$EXTRAMODELS_COMMIT"
+          fi
+          python3 - "$$xm_dir/Gemma/nodes.py" <<'PYEOF'
+        import sys
+        path = sys.argv[1]
+        src = open(path).read()
+        if "model.safetensors.index.json" in src:
+            print("[SANA] Gemma loader already patched.")
+            sys.exit(0)
+        patched = src.replace(
+            "os.path.join(text_encoder_dir, 'model.safetensors')",
+            "os.path.join(text_encoder_dir, 'model.safetensors.index.json')", 1)
+        patched = patched.replace("from_pretrained(model_name", "from_pretrained(text_encoder_dir")
+        if patched.count("model.safetensors.index.json") != 1 or patched.count("from_pretrained(text_encoder_dir") != 2:
+            sys.exit("[SANA] Gemma loader patch did not apply")
+        open(path, "w").write(patched)
+        print("[SANA] Gemma loader patched to use local files.")
+        PYEOF
+          echo "[SANA] Ready."
+        ) || echo "[SANA] WARNING: ExtraModels setup failed, SANA-Sprint workflow will not work."
         exec bash /runner-scripts/entrypoint.sh
     volumes:
       - ${APP_DATA_DIR}/data/root:/root
@@ -92,12 +125,30 @@ services:
         # Main model: DreamShaper XL Lightning (SDXL), ~7 GB
         fetch checkpoints DreamShaperXL_Lightning.safetensors $$HF/Lykon/dreamshaper-xl-lightning/resolve/main/DreamShaperXL_Lightning.safetensors fdbe56354b8f876b736f24d3ad867ecd4140c019f57642ec8ddd878088d44f64 || failed=1
 
+        # SANA-Sprint 1.6B (~13 GB in total), placed where ComfyUI_ExtraModels looks for it
+        SPRINT=$$HF/Efficient-Large-Model/Sana_Sprint_1.6B_1024px/resolve/449693db22b1e321f7a4de3b7306bdbfb2c05d15
+        fetch sana/models--sana--sana-sprint-1600m-1024px/checkpoints Sana_Sprint_1.6B_1024px.pth $$SPRINT/checkpoints/Sana_Sprint_1.6B_1024px.pth 180d3c8cfb1e85e907c7f02f431900343d5768ee86a2f20a5af56f9e3b7a2862 || failed=1
+        DCAE=$$HF/mit-han-lab/dc-ae-f32c32-sana-1.1-diffusers/resolve/6f7b3f3b289a439a11ef4fb1034989fd4b9a4766
+        fetch vae/models--mit-han-lab--dc-ae-f32c32-sana-1.1-diffusers diffusion_pytorch_model.safetensors $$DCAE/diffusion_pytorch_model.safetensors dfd991d1b54ffabf22745c5885589d8f2a7bc59930d95d92bd741c4fc64454bb || failed=1
+        GEMMA=$$HF/Efficient-Large-Model/gemma-2-2b-it/resolve/569d9809d0c8b6722d4d31b5a77a2ec7a400650a
+        GDIR=text_encoders/models-efficient-large-model--gemma-2-2b-it
+        fetch $$GDIR config.json $$GEMMA/config.json b3195cba8e4a8e637f15bc0bab6b48fd0f4e02967fac72925e2dfb02c4d5b8d7 || failed=1
+        fetch $$GDIR generation_config.json $$GEMMA/generation_config.json 069b655f964da6484bea4ab6ecfc34f6c5f47448a5b88711218555a76dce34e8 || failed=1
+        fetch $$GDIR special_tokens_map.json $$GEMMA/special_tokens_map.json baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351 || failed=1
+        fetch $$GDIR tokenizer_config.json $$GEMMA/tokenizer_config.json cb32b7929c62608d46572e813112b3ad8a841fb98fdd6a4da8559e368a951c89 || failed=1
+        fetch $$GDIR tokenizer.json $$GEMMA/tokenizer.json 3f289bc05132635a8bc7aca7aa21255efd5e18f3710f43e3cdb96bcd41be4922 || failed=1
+        fetch $$GDIR tokenizer.model $$GEMMA/tokenizer.model 61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2 || failed=1
+        fetch $$GDIR model-00002-of-00002.safetensors $$GEMMA/model-00002-of-00002.safetensors 6d6d9ce84db398fb6e0191f91542e5da0a73da2cb695e172a24edc2146dc8d20 || failed=1
+        fetch $$GDIR model-00001-of-00002.safetensors $$GEMMA/model-00001-of-00002.safetensors 532d792c9178805064170a3ec485b7dedbfccc6fd297b92c31a6091b6c7e41bf || failed=1
+        # Index last: the patched loader treats its presence as "Gemma is complete"
+        fetch $$GDIR model.safetensors.index.json $$GEMMA/model.safetensors.index.json ada0043f3e3b2e5ab2f445cad9c0fbbf9d91ad444675e6a82b822591c63abf5a || failed=1
+
         # Bundled workflows: Umbrel does not touch data/ on app updates, so refresh them
         # from the store repo. Files with these names are overwritten; save own variants
         # under a different name.
         WF=https://raw.githubusercontent.com/bigsatchmo/bigsatchmos-umbrel-store/main/bigsatchmo-comfyui/data/workflows
         mkdir -p /workflows
-        for wf in DreamShaper-XL-Lightning DreamShaper-8-LCM-Draft; do
+        for wf in DreamShaper-XL-Lightning DreamShaper-8-LCM-Draft SANA-Sprint-1.6B; do
           if curl -sSL --fail --retry 3 -o "/workflows/.$$wf.tmp" "$$WF/$$wf.json"; then
             mv "/workflows/.$$wf.tmp" "/workflows/$$wf.json"
             echo "Workflow $$wf: updated."
