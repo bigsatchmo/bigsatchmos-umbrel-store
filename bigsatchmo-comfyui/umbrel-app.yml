@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bigsatchmo-comfyui
 category: ai
 name: ComfyUI
-version: "cpu-20261207.3"
+version: "cpu-20261207.4"
 tagline: Node-based AI image generation, running on your CPU
 icon: https://avatars.githubusercontent.com/u/166579949
 description: >-
@@ -13,18 +13,21 @@ description: >-
   Generating an image takes a few minutes, but it runs fully local and private.
 
 
-  On first start the app automatically downloads the DreamShaper XL Lightning model (~7 GB).
-  The download runs in the background – check the app logs for progress.
-  Once it has finished, open the workflow sidebar (press "w") and load
-  "DreamShaper-XL-Lightning", enter your prompt and click "Run".
+  On first start the app automatically downloads two models (~9 GB in total, check the app logs for progress):
+  DreamShaper XL Lightning (best quality) and DreamShaper 8 LCM (fast drafts).
+  Open the workflow sidebar (press "w"), load one of the bundled workflows, enter your prompt and click "Run":
 
 
-  Recommended settings for this model: 4–8 steps, CFG 2, sampler dpmpp_sde with scheduler karras.
-  Use 1024x1024 for best quality, or 832x832 for faster results.
+  - DreamShaper-XL-Lightning: 832x832, 4 steps, CFG 1 – recommended
+
+  - DreamShaper-8-LCM-Draft: 512x512, 4 steps – several times faster, for trying out prompts
+
+  - DreamShaper-XL-Lightning-OpenVINO: experimental, uses Intel OpenVINO; the first run compiles the model and is slow
 
 
-  Additional models can be placed in the app data folder under data/models/checkpoints
-  or installed via the bundled ComfyUI-Manager.
+  All workflows use a fast preview VAE (TAESD). The bundled workflows are refreshed on every app start,
+  so save your own variants under a different name.
+  Additional models can be placed in data/models/checkpoints or installed via the bundled ComfyUI-Manager.
 
 
   For other devices in your network (e.g. Open WebUI on another machine), ComfyUI is also
@@ -42,10 +45,12 @@ description: >-
   Mini-PCs wie einem Intel NUC. Ein Bild dauert einige Minuten, dafür läuft alles lokal und privat.
 
 
-  Beim ersten Start wird automatisch das Modell DreamShaper XL Lightning (~7 GB) heruntergeladen.
-  Den Fortschritt siehst du in den App-Logs. Danach die Workflow-Leiste öffnen (Taste „w“),
-  „DreamShaper-XL-Lightning“ laden, Prompt eingeben und auf „Run“ klicken.
-  Empfohlen: 4–8 Schritte, CFG 2, Sampler dpmpp_sde mit Scheduler karras, 1024x1024 (oder 832x832 für schnellere Ergebnisse).
+  Beim ersten Start werden automatisch zwei Modelle heruntergeladen (zusammen ~9 GB, Fortschritt in den App-Logs):
+  DreamShaper XL Lightning (beste Qualität) und DreamShaper 8 LCM (schnelle Entwürfe).
+  Workflow-Leiste öffnen (Taste „w“), einen der mitgelieferten Workflows laden, Prompt eingeben und auf „Run“ klicken:
+  „DreamShaper-XL-Lightning“ (empfohlen, 832x832, 4 Schritte, CFG 1), „DreamShaper-8-LCM-Draft“ (512x512, mehrfach schneller,
+  zum Ausprobieren von Prompts) oder „DreamShaper-XL-Lightning-OpenVINO“ (experimentell mit Intel OpenVINO, der erste Lauf kompiliert und ist langsam).
+  Die mitgelieferten Workflows werden bei jedem App-Start aktualisiert – eigene Varianten unter anderem Namen speichern.
   Andere Geräte im Netzwerk (z. B. Open WebUI) erreichen ComfyUI ohne Login unter http://<umbrel-ip>:8189.
   Diesen Port nicht ins Internet freigeben.
 
@@ -58,10 +63,12 @@ description: >-
   mini PC come un Intel NUC. La generazione di un'immagine richiede alcuni minuti, ma tutto resta locale e privato.
 
 
-  Al primo avvio viene scaricato automaticamente il modello DreamShaper XL Lightning (~7 GB).
-  Puoi seguire l'avanzamento nei log dell'app. Al termine apri la barra dei workflow (tasto "w"),
-  carica "DreamShaper-XL-Lightning", inserisci il prompt e clicca su "Run".
-  Consigliato: 4–8 passi, CFG 2, sampler dpmpp_sde con scheduler karras, 1024x1024 (o 832x832 per risultati più rapidi).
+  Al primo avvio vengono scaricati automaticamente due modelli (~9 GB in totale, avanzamento nei log dell'app):
+  DreamShaper XL Lightning (migliore qualità) e DreamShaper 8 LCM (bozze rapide).
+  Apri la barra dei workflow (tasto "w"), carica uno dei workflow inclusi, inserisci il prompt e clicca su "Run":
+  "DreamShaper-XL-Lightning" (consigliato, 832x832, 4 passi, CFG 1), "DreamShaper-8-LCM-Draft" (512x512, molto più veloce,
+  per provare i prompt) oppure "DreamShaper-XL-Lightning-OpenVINO" (sperimentale con Intel OpenVINO, la prima esecuzione compila ed è lenta).
+  I workflow inclusi vengono aggiornati a ogni avvio dell'app: salva le tue varianti con un altro nome.
   Gli altri dispositivi della rete (ad es. Open WebUI) raggiungono ComfyUI senza login su http://<umbrel-ip>:8189.
   Non esporre questa porta su Internet.
 
@@ -74,10 +81,12 @@ description: >-
   mini PC como un Intel NUC. Generar una imagen tarda unos minutos, pero todo se ejecuta de forma local y privada.
 
 
-  En el primer inicio se descarga automáticamente el modelo DreamShaper XL Lightning (~7 GB).
-  Puedes ver el progreso en los registros de la app. Después abre la barra de workflows (tecla "w"),
-  carga "DreamShaper-XL-Lightning", escribe tu prompt y haz clic en "Run".
-  Recomendado: 4–8 pasos, CFG 2, sampler dpmpp_sde con scheduler karras, 1024x1024 (o 832x832 para resultados más rápidos).
+  En el primer inicio se descargan automáticamente dos modelos (~9 GB en total, progreso en los registros de la app):
+  DreamShaper XL Lightning (mejor calidad) y DreamShaper 8 LCM (borradores rápidos).
+  Abre la barra de workflows (tecla "w"), carga uno de los workflows incluidos, escribe tu prompt y haz clic en "Run":
+  "DreamShaper-XL-Lightning" (recomendado, 832x832, 4 pasos, CFG 1), "DreamShaper-8-LCM-Draft" (512x512, varias veces más rápido,
+  para probar prompts) o "DreamShaper-XL-Lightning-OpenVINO" (experimental con Intel OpenVINO, la primera ejecución compila y es lenta).
+  Los workflows incluidos se actualizan en cada inicio de la app: guarda tus variantes con otro nombre.
   Otros dispositivos de la red (p. ej. Open WebUI) acceden a ComfyUI sin inicio de sesión en http://<umbrel-ip>:8189.
   No expongas este puerto a Internet.
 
@@ -90,14 +99,19 @@ description: >-
   mini-PC comme un Intel NUC. La génération d'une image prend quelques minutes, mais tout reste local et privé.
 
 
-  Au premier démarrage, le modèle DreamShaper XL Lightning (~7 Go) est téléchargé automatiquement.
-  Vous pouvez suivre la progression dans les journaux de l'app. Ouvrez ensuite la barre des workflows (touche « w »),
-  chargez « DreamShaper-XL-Lightning », saisissez votre prompt et cliquez sur « Run ».
-  Recommandé : 4 à 8 étapes, CFG 2, sampler dpmpp_sde avec scheduler karras, 1024x1024 (ou 832x832 pour des résultats plus rapides).
+  Au premier démarrage, deux modèles sont téléchargés automatiquement (~9 Go au total, progression dans les journaux de l'app) :
+  DreamShaper XL Lightning (meilleure qualité) et DreamShaper 8 LCM (brouillons rapides).
+  Ouvrez la barre des workflows (touche « w »), chargez l'un des workflows fournis, saisissez votre prompt et cliquez sur « Run » :
+  « DreamShaper-XL-Lightning » (recommandé, 832x832, 4 étapes, CFG 1), « DreamShaper-8-LCM-Draft » (512x512, plusieurs fois plus rapide,
+  pour tester des prompts) ou « DreamShaper-XL-Lightning-OpenVINO » (expérimental avec Intel OpenVINO, la première exécution compile et est lente).
+  Les workflows fournis sont mis à jour à chaque démarrage de l'app : enregistrez vos variantes sous un autre nom.
   Les autres appareils du réseau (par ex. Open WebUI) accèdent à ComfyUI sans connexion via http://<umbrel-ip>:8189.
   N'exposez pas ce port sur Internet.
 releaseNotes: >-
-  ComfyUI now uses all CPU threads (OMP_NUM_THREADS=4) instead of one thread per physical core.
+  Faster defaults: the main workflow now uses 832x832, 4 steps and CFG 1 (skips the negative pass) with the fast TAESD VAE decoder.
+  New fast draft model DreamShaper 8 LCM (~2 GB download) with its own workflow.
+  Experimental Intel OpenVINO support (CPU) with a separate workflow; if OpenVINO cannot be set up, ComfyUI starts normally without it.
+  PyTorch cross attention is now enabled for faster sampling on CPU.
 developer: Comfy Org
 website: https://www.comfy.org/
 dependencies: []
