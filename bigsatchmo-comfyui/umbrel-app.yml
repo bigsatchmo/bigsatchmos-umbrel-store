@@ -2,31 +2,34 @@ manifestVersion: 1
 id: bigsatchmo-comfyui
 category: ai
 name: ComfyUI
-version: "cpu-20261207.9"
+version: "cpu-20261207.9.1"
 tagline: Node-based AI image generation, running on your CPU
 icon: https://avatars.githubusercontent.com/u/166579949
 description: >-
-  ComfyUI is a powerful, node-based interface for Stable Diffusion image generation.
+  ComfyUI is a powerful, node-based interface for AI image generation.
 
 
   This build runs entirely on the CPU (no GPU required), so it works on mini PCs like an Intel NUC.
   Generating an image takes a few minutes, but it runs fully local and private.
 
 
-  On first start the app automatically downloads three models (~22 GB in total, check the app logs for progress):
-  DreamShaper XL Lightning, DreamShaper 8 LCM (fast drafts) and SANA-Sprint 1.6B (experimental).
-  Open the workflow sidebar (press "w"), load one of the bundled workflows, enter your prompt and click "Run":
+  On first start the app automatically downloads three models (~22 GB in total, check the app logs for progress).
+  Open the workflow sidebar (press "w"), load one of the bundled workflows, enter your prompt and click "Run".
+  Approximate times on an Intel Core i3-10110U:
 
 
-  - DreamShaper-XL-Lightning: 832x832, 4 steps, CFG 1 – recommended
+  - SANA-Sprint-1.6B (recommended): 1024x1024 in 2 steps, about 1.5 minutes – best quality and fastest
 
-  - DreamShaper-8-LCM-Draft: 512x512, 4 steps – several times faster, for trying out prompts
+  - DreamShaper-XL-Lightning: 832x832, 4 steps, CFG 2, about 6 minutes – alternative style, supports negative prompts
 
-  - SANA-Sprint-1.6B: 1024x1024 in 2 steps – experimental (NVIDIA SANA-Sprint via ComfyUI_ExtraModels)
+  - DreamShaper-XL-Img2Img: changes an uploaded image by prompt (style, season, details), about 4 minutes.
+  Describe the desired result rather than an instruction; "denoise" in the KSampler sets how much changes (0.4 subtle, 0.8 strong)
+
+  - DreamShaper-8-LCM-Draft: 512x512, 4 steps – quick drafts for trying out prompts
 
 
-  All workflows use a fast preview VAE (TAESD). The bundled workflows are refreshed on every app start,
-  so save your own variants under a different name.
+  The first run after starting the app also loads the model into memory and takes longer.
+  The bundled workflows are refreshed on every app start, so save your own variants under a different name.
   Additional models can be placed in data/models/checkpoints or installed via the bundled ComfyUI-Manager.
 
 
@@ -40,16 +43,19 @@ description: >-
   🇩🇪 Deutsch
 
 
-  ComfyUI ist eine leistungsstarke, knotenbasierte Oberfläche für die Bildgenerierung mit Stable Diffusion.
+  ComfyUI ist eine leistungsstarke, knotenbasierte Oberfläche für die KI-Bildgenerierung.
   Diese Version läuft komplett auf der CPU (keine Grafikkarte nötig) und funktioniert daher auch auf
   Mini-PCs wie einem Intel NUC. Ein Bild dauert einige Minuten, dafür läuft alles lokal und privat.
 
 
-  Beim ersten Start werden automatisch drei Modelle heruntergeladen (zusammen ~22 GB, Fortschritt in den App-Logs):
-  DreamShaper XL Lightning, DreamShaper 8 LCM (schnelle Entwürfe) und SANA-Sprint 1.6B (experimentell).
-  Workflow-Leiste öffnen (Taste „w“), einen der mitgelieferten Workflows laden, Prompt eingeben und auf „Run“ klicken:
-  „DreamShaper-XL-Lightning“ (empfohlen, 832x832, 4 Schritte, CFG 1), „DreamShaper-8-LCM-Draft“ (512x512, mehrfach schneller,
-  zum Ausprobieren von Prompts) oder „SANA-Sprint-1.6B“ (1024x1024 in 2 Schritten, experimentell).
+  Beim ersten Start werden automatisch drei Modelle heruntergeladen (zusammen ~22 GB, Fortschritt in den App-Logs).
+  Workflow-Leiste öffnen (Taste „w“), einen der mitgelieferten Workflows laden, Prompt eingeben und auf „Run“ klicken.
+  Ungefähre Zeiten auf einem Intel Core i3-10110U: „SANA-Sprint-1.6B“ (empfohlen, 1024x1024 in 2 Schritten, ca. 1,5 Minuten – beste Qualität und am schnellsten),
+  „DreamShaper-XL-Lightning“ (832x832, 4 Schritte, CFG 2, ca. 6 Minuten – anderer Stil, unterstützt negative Prompts)
+  „DreamShaper-XL-Img2Img“ (ändert ein hochgeladenes Bild per Prompt, z. B. Stil oder Jahreszeit, ca. 4 Minuten –
+  gewünschtes Ergebnis beschreiben statt Anweisung geben; „denoise“ im KSampler bestimmt, wie stark: 0,4 leicht, 0,8 stark)
+  und „DreamShaper-8-LCM-Draft“ (512x512, schnelle Entwürfe zum Ausprobieren von Prompts).
+  Der erste Lauf nach dem App-Start lädt zusätzlich das Modell in den Speicher und dauert länger.
   Die mitgelieferten Workflows werden bei jedem App-Start aktualisiert – eigene Varianten unter anderem Namen speichern.
   Andere Geräte im Netzwerk (z. B. Open WebUI) erreichen ComfyUI ohne Login unter http://<umbrel-ip>:8189.
   Diesen Port nicht ins Internet freigeben.
@@ -58,16 +64,19 @@ description: >-
   🇮🇹 Italiano
 
 
-  ComfyUI è una potente interfaccia a nodi per la generazione di immagini con Stable Diffusion.
+  ComfyUI è una potente interfaccia a nodi per la generazione di immagini con l'IA.
   Questa versione funziona interamente sulla CPU (nessuna GPU necessaria) ed è quindi adatta anche a
   mini PC come un Intel NUC. La generazione di un'immagine richiede alcuni minuti, ma tutto resta locale e privato.
 
 
-  Al primo avvio vengono scaricati automaticamente tre modelli (~22 GB in totale, avanzamento nei log dell'app):
-  DreamShaper XL Lightning, DreamShaper 8 LCM (bozze rapide) e SANA-Sprint 1.6B (sperimentale).
-  Apri la barra dei workflow (tasto "w"), carica uno dei workflow inclusi, inserisci il prompt e clicca su "Run":
-  "DreamShaper-XL-Lightning" (consigliato, 832x832, 4 passi, CFG 1), "DreamShaper-8-LCM-Draft" (512x512, molto più veloce,
-  per provare i prompt) oppure "SANA-Sprint-1.6B" (1024x1024 in 2 passi, sperimentale).
+  Al primo avvio vengono scaricati automaticamente tre modelli (~22 GB in totale, avanzamento nei log dell'app).
+  Apri la barra dei workflow (tasto "w"), carica uno dei workflow inclusi, inserisci il prompt e clicca su "Run".
+  Tempi indicativi su un Intel Core i3-10110U: "SANA-Sprint-1.6B" (consigliato, 1024x1024 in 2 passi, circa 1,5 minuti – migliore qualità e più veloce),
+  "DreamShaper-XL-Lightning" (832x832, 4 passi, CFG 2, circa 6 minuti – stile alternativo, supporta i prompt negativi)
+  "DreamShaper-XL-Img2Img" (modifica un'immagine caricata tramite prompt, ad es. stile o stagione, circa 4 minuti –
+  descrivi il risultato desiderato invece di dare un ordine; "denoise" nel KSampler regola l'intensità: 0,4 leggera, 0,8 forte)
+  e "DreamShaper-8-LCM-Draft" (512x512, bozze rapide per provare i prompt).
+  La prima esecuzione dopo l'avvio dell'app carica anche il modello in memoria e richiede più tempo.
   I workflow inclusi vengono aggiornati a ogni avvio dell'app: salva le tue varianti con un altro nome.
   Gli altri dispositivi della rete (ad es. Open WebUI) raggiungono ComfyUI senza login su http://<umbrel-ip>:8189.
   Non esporre questa porta su Internet.
@@ -76,16 +85,19 @@ description: >-
   🇪🇸 Español
 
 
-  ComfyUI es una potente interfaz basada en nodos para generar imágenes con Stable Diffusion.
+  ComfyUI es una potente interfaz basada en nodos para generar imágenes con IA.
   Esta versión se ejecuta completamente en la CPU (no requiere GPU), por lo que funciona también en
   mini PC como un Intel NUC. Generar una imagen tarda unos minutos, pero todo se ejecuta de forma local y privada.
 
 
-  En el primer inicio se descargan automáticamente tres modelos (~22 GB en total, progreso en los registros de la app):
-  DreamShaper XL Lightning, DreamShaper 8 LCM (borradores rápidos) y SANA-Sprint 1.6B (experimental).
-  Abre la barra de workflows (tecla "w"), carga uno de los workflows incluidos, escribe tu prompt y haz clic en "Run":
-  "DreamShaper-XL-Lightning" (recomendado, 832x832, 4 pasos, CFG 1), "DreamShaper-8-LCM-Draft" (512x512, varias veces más rápido,
-  para probar prompts) o "SANA-Sprint-1.6B" (1024x1024 en 2 pasos, experimental).
+  En el primer inicio se descargan automáticamente tres modelos (~22 GB en total, progreso en los registros de la app).
+  Abre la barra de workflows (tecla "w"), carga uno de los workflows incluidos, escribe tu prompt y haz clic en "Run".
+  Tiempos aproximados en un Intel Core i3-10110U: "SANA-Sprint-1.6B" (recomendado, 1024x1024 en 2 pasos, unos 1,5 minutos – mejor calidad y el más rápido),
+  "DreamShaper-XL-Lightning" (832x832, 4 pasos, CFG 2, unos 6 minutos – estilo alternativo, admite prompts negativos)
+  "DreamShaper-XL-Img2Img" (modifica una imagen subida mediante un prompt, p. ej. estilo o estación, unos 4 minutos –
+  describe el resultado deseado en lugar de dar una orden; "denoise" en el KSampler regula la intensidad: 0,4 leve, 0,8 fuerte)
+  y "DreamShaper-8-LCM-Draft" (512x512, borradores rápidos para probar prompts).
+  La primera ejecución tras iniciar la app también carga el modelo en memoria y tarda más.
   Los workflows incluidos se actualizan en cada inicio de la app: guarda tus variantes con otro nombre.
   Otros dispositivos de la red (p. ej. Open WebUI) acceden a ComfyUI sin inicio de sesión en http://<umbrel-ip>:8189.
   No expongas este puerto a Internet.
@@ -94,22 +106,26 @@ description: >-
   🇫🇷 Français
 
 
-  ComfyUI est une puissante interface à base de nœuds pour la génération d'images avec Stable Diffusion.
+  ComfyUI est une puissante interface à base de nœuds pour la génération d'images par IA.
   Cette version fonctionne entièrement sur le CPU (aucun GPU requis) et convient donc aussi aux
   mini-PC comme un Intel NUC. La génération d'une image prend quelques minutes, mais tout reste local et privé.
 
 
-  Au premier démarrage, trois modèles sont téléchargés automatiquement (~22 Go au total, progression dans les journaux de l'app) :
-  DreamShaper XL Lightning, DreamShaper 8 LCM (brouillons rapides) et SANA-Sprint 1.6B (expérimental).
-  Ouvrez la barre des workflows (touche « w »), chargez l'un des workflows fournis, saisissez votre prompt et cliquez sur « Run » :
-  « DreamShaper-XL-Lightning » (recommandé, 832x832, 4 étapes, CFG 1), « DreamShaper-8-LCM-Draft » (512x512, plusieurs fois plus rapide,
-  pour tester des prompts) ou « SANA-Sprint-1.6B » (1024x1024 en 2 étapes, expérimental).
+  Au premier démarrage, trois modèles sont téléchargés automatiquement (~22 Go au total, progression dans les journaux de l'app).
+  Ouvrez la barre des workflows (touche « w »), chargez l'un des workflows fournis, saisissez votre prompt et cliquez sur « Run ».
+  Temps indicatifs sur un Intel Core i3-10110U : « SANA-Sprint-1.6B » (recommandé, 1024x1024 en 2 étapes, environ 1,5 minute – meilleure qualité et le plus rapide),
+  « DreamShaper-XL-Lightning » (832x832, 4 étapes, CFG 2, environ 6 minutes – style alternatif, prend en charge les prompts négatifs)
+  « DreamShaper-XL-Img2Img » (modifie une image importée à l'aide d'un prompt, par ex. style ou saison, environ 4 minutes –
+  décrivez le résultat souhaité plutôt qu'une consigne ; « denoise » dans le KSampler règle l'intensité : 0,4 léger, 0,8 fort)
+  et « DreamShaper-8-LCM-Draft » (512x512, brouillons rapides pour tester des prompts).
+  La première exécution après le démarrage de l'app charge aussi le modèle en mémoire et prend plus de temps.
   Les workflows fournis sont mis à jour à chaque démarrage de l'app : enregistrez vos variantes sous un autre nom.
   Les autres appareils du réseau (par ex. Open WebUI) accèdent à ComfyUI sans connexion via http://<umbrel-ip>:8189.
   N'exposez pas ce port sur Internet.
 releaseNotes: >-
-  Fixes the SANA-Sprint workflow failing in the KSampler ("got multiple values for argument 'model_options'")
-  due to a conflict between the SANA extension and the bundled smZNodes extension.
+  SANA-Sprint 1.6B is now the recommended workflow: in our tests it was about twice as fast as DreamShaper XL at a higher resolution (1024x1024) and with clearly better image quality.
+  The DreamShaper XL workflow is back on quality settings (CFG 2 and the full SDXL VAE instead of the fast TAESD preview decoder), which makes it slower (about 6 minutes) but noticeably sharper.
+  New DreamShaper-XL-Img2Img workflow to change an existing image by prompt, also usable from Open WebUI's image editing.
 developer: Comfy Org
 website: https://www.comfy.org/
 dependencies: []

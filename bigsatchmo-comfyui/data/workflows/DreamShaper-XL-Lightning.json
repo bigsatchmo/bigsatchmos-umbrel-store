@@ -1,5 +1,5 @@
 {
-  "last_node_id": 10,
+  "last_node_id": 9,
   "last_link_id": 9,
   "nodes": [
     {
@@ -38,7 +38,9 @@
         {
           "name": "VAE",
           "type": "VAE",
-          "links": [],
+          "links": [
+            8
+          ],
           "slot_index": 2
         }
       ],
@@ -48,39 +50,6 @@
       "widgets_values": [
         "DreamShaperXL_Lightning.safetensors"
       ]
-    },
-    {
-      "id": 10,
-      "type": "VAELoader",
-      "pos": [
-        20,
-        480
-      ],
-      "size": [
-        315,
-        58
-      ],
-      "flags": {},
-      "order": 1,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "VAE",
-          "type": "VAE",
-          "links": [
-            8
-          ],
-          "slot_index": 0
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "VAELoader"
-      },
-      "widgets_values": [
-        "taesdxl"
-      ],
-      "title": "Fast VAE (TAESD)"
     },
     {
       "id": 6,
@@ -94,7 +63,7 @@
         160
       ],
       "flags": {},
-      "order": 3,
+      "order": 2,
       "mode": 0,
       "inputs": [
         {
@@ -133,7 +102,7 @@
         120
       ],
       "flags": {},
-      "order": 4,
+      "order": 3,
       "mode": 0,
       "inputs": [
         {
@@ -158,7 +127,7 @@
       "widgets_values": [
         "blurry, low quality, deformed, watermark, text"
       ],
-      "title": "Negative Prompt (ignored at CFG 1)"
+      "title": "Negative Prompt"
     },
     {
       "id": 5,
@@ -172,7 +141,7 @@
         106
       ],
       "flags": {},
-      "order": 2,
+      "order": 1,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -206,7 +175,7 @@
         262
       ],
       "flags": {},
-      "order": 5,
+      "order": 4,
       "mode": 0,
       "inputs": [
         {
@@ -247,7 +216,7 @@
         0,
         "randomize",
         4,
-        1.0,
+        2.0,
         "dpmpp_sde",
         "karras",
         1
@@ -265,7 +234,7 @@
         46
       ],
       "flags": {},
-      "order": 6,
+      "order": 5,
       "mode": 0,
       "inputs": [
         {
@@ -306,7 +275,7 @@
         560
       ],
       "flags": {},
-      "order": 7,
+      "order": 6,
       "mode": 0,
       "inputs": [
         {
@@ -381,8 +350,8 @@
     ],
     [
       8,
-      10,
-      0,
+      4,
+      2,
       8,
       1,
       "VAE"

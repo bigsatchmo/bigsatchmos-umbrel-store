@@ -168,7 +168,7 @@ services:
         # under a different name.
         WF=https://raw.githubusercontent.com/bigsatchmo/bigsatchmos-umbrel-store/main/bigsatchmo-comfyui/data/workflows
         mkdir -p /workflows
-        for wf in DreamShaper-XL-Lightning DreamShaper-8-LCM-Draft SANA-Sprint-1.6B; do
+        for wf in SANA-Sprint-1.6B DreamShaper-XL-Lightning DreamShaper-XL-Img2Img DreamShaper-8-LCM-Draft; do
           if curl -sSL --fail --retry 3 -o "/workflows/.$$wf.tmp" "$$WF/$$wf.json"; then
             mv "/workflows/.$$wf.tmp" "/workflows/$$wf.json"
             echo "Workflow $$wf: updated."
