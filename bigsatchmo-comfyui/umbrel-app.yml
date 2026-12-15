@@ -25,6 +25,77 @@ description: >-
 
   Additional models can be placed in the app data folder under data/models/checkpoints
   or installed via the bundled ComfyUI-Manager.
+
+
+  For other devices in your network (e.g. Open WebUI on another machine), ComfyUI is also
+  reachable without login at http://<umbrel-ip>:8189. Do not expose this port to the internet.
+
+
+  ---
+
+
+  🇩🇪 Deutsch
+
+
+  ComfyUI ist eine leistungsstarke, knotenbasierte Oberfläche für die Bildgenerierung mit Stable Diffusion.
+  Diese Version läuft komplett auf der CPU (keine Grafikkarte nötig) und funktioniert daher auch auf
+  Mini-PCs wie einem Intel NUC. Ein Bild dauert einige Minuten, dafür läuft alles lokal und privat.
+
+
+  Beim ersten Start wird automatisch das Modell DreamShaper XL Lightning (~7 GB) heruntergeladen.
+  Den Fortschritt siehst du in den App-Logs. Danach die Workflow-Leiste öffnen (Taste „w“),
+  „DreamShaper-XL-Lightning“ laden, Prompt eingeben und auf „Run“ klicken.
+  Empfohlen: 4–8 Schritte, CFG 2, Sampler dpmpp_sde mit Scheduler karras, 1024x1024 (oder 832x832 für schnellere Ergebnisse).
+  Andere Geräte im Netzwerk (z. B. Open WebUI) erreichen ComfyUI ohne Login unter http://<umbrel-ip>:8189.
+  Diesen Port nicht ins Internet freigeben.
+
+
+  🇮🇹 Italiano
+
+
+  ComfyUI è una potente interfaccia a nodi per la generazione di immagini con Stable Diffusion.
+  Questa versione funziona interamente sulla CPU (nessuna GPU necessaria) ed è quindi adatta anche a
+  mini PC come un Intel NUC. La generazione di un'immagine richiede alcuni minuti, ma tutto resta locale e privato.
+
+
+  Al primo avvio viene scaricato automaticamente il modello DreamShaper XL Lightning (~7 GB).
+  Puoi seguire l'avanzamento nei log dell'app. Al termine apri la barra dei workflow (tasto "w"),
+  carica "DreamShaper-XL-Lightning", inserisci il prompt e clicca su "Run".
+  Consigliato: 4–8 passi, CFG 2, sampler dpmpp_sde con scheduler karras, 1024x1024 (o 832x832 per risultati più rapidi).
+  Gli altri dispositivi della rete (ad es. Open WebUI) raggiungono ComfyUI senza login su http://<umbrel-ip>:8189.
+  Non esporre questa porta su Internet.
+
+
+  🇪🇸 Español
+
+
+  ComfyUI es una potente interfaz basada en nodos para generar imágenes con Stable Diffusion.
+  Esta versión se ejecuta completamente en la CPU (no requiere GPU), por lo que funciona también en
+  mini PC como un Intel NUC. Generar una imagen tarda unos minutos, pero todo se ejecuta de forma local y privada.
+
+
+  En el primer inicio se descarga automáticamente el modelo DreamShaper XL Lightning (~7 GB).
+  Puedes ver el progreso en los registros de la app. Después abre la barra de workflows (tecla "w"),
+  carga "DreamShaper-XL-Lightning", escribe tu prompt y haz clic en "Run".
+  Recomendado: 4–8 pasos, CFG 2, sampler dpmpp_sde con scheduler karras, 1024x1024 (o 832x832 para resultados más rápidos).
+  Otros dispositivos de la red (p. ej. Open WebUI) acceden a ComfyUI sin inicio de sesión en http://<umbrel-ip>:8189.
+  No expongas este puerto a Internet.
+
+
+  🇫🇷 Français
+
+
+  ComfyUI est une puissante interface à base de nœuds pour la génération d'images avec Stable Diffusion.
+  Cette version fonctionne entièrement sur le CPU (aucun GPU requis) et convient donc aussi aux
+  mini-PC comme un Intel NUC. La génération d'une image prend quelques minutes, mais tout reste local et privé.
+
+
+  Au premier démarrage, le modèle DreamShaper XL Lightning (~7 Go) est téléchargé automatiquement.
+  Vous pouvez suivre la progression dans les journaux de l'app. Ouvrez ensuite la barre des workflows (touche « w »),
+  chargez « DreamShaper-XL-Lightning », saisissez votre prompt et cliquez sur « Run ».
+  Recommandé : 4 à 8 étapes, CFG 2, sampler dpmpp_sde avec scheduler karras, 1024x1024 (ou 832x832 pour des résultats plus rapides).
+  Les autres appareils du réseau (par ex. Open WebUI) accèdent à ComfyUI sans connexion via http://<umbrel-ip>:8189.
+  N'exposez pas ce port sur Internet.
 releaseNotes: ""
 developer: Comfy Org
 website: https://www.comfy.org/
