@@ -1,0 +1,59 @@
+version: '3.7'
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: bigsatchmo-comfyui_web_1
+      APP_PORT: 8188
+
+  web:
+    # CPU-only ComfyUI build (PyTorch CPU wheels, ComfyUI + ComfyUI-Manager bundled)
+    image: yanwk/comfyui-boot:cpu-20261207@sha256:d5778eae5a781732f6a9a9b3f3a0c41a1ba4df638890805ad9b4b7431cfe8532
+    init: true
+    restart: on-failure
+    stop_grace_period: 1m
+    environment:
+      CLI_ARGS: "--cpu --preview-method auto"
+    volumes:
+      - ${APP_DATA_DIR}/data/root:/root
+      - ${APP_DATA_DIR}/data/models:/root/ComfyUI/models
+      - ${APP_DATA_DIR}/data/input:/root/ComfyUI/input
+      - ${APP_DATA_DIR}/data/output:/root/ComfyUI/output
+      - ${APP_DATA_DIR}/data/workflows:/root/ComfyUI/user/default/workflows
+
+  # Downloads the default model once (resumable, checksum verified), then exits.
+  model-downloader:
+    image: curlimages/curl:8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93
+    user: "1000:1000"
+    restart: on-failure
+    entrypoint: ["/bin/sh", "-c"]
+    environment:
+      MODEL_FILE: DreamShaperXL_Lightning.safetensors
+      MODEL_URL: https://huggingface.co/Lykon/dreamshaper-xl-lightning/resolve/main/DreamShaperXL_Lightning.safetensors
+      MODEL_SHA256: fdbe56354b8f876b736f24d3ad867ecd4140c019f57642ec8ddd878088d44f64
+    command:
+      - |
+        set -e
+        target="/checkpoints/$$MODEL_FILE"
+        if [ -f "$$target" ]; then
+          echo "Model $$MODEL_FILE already present, nothing to do."
+          exit 0
+        fi
+        echo "Downloading $$MODEL_FILE (~7 GB). This can take a while..."
+        if ! curl -L --fail --retry 10 --retry-delay 10 -C - --progress-bar -o "$$target.part" "$$MODEL_URL"; then
+          echo "Download interrupted, will resume." >&2
+          sleep 30
+          exit 1
+        fi
+        echo "Verifying checksum..."
+        if echo "$$MODEL_SHA256  $$target.part" | sha256sum -c -; then
+          mv "$$target.part" "$$target"
+          echo "Done. Refresh ComfyUI (press 'r') to see the model."
+        else
+          echo "Checksum mismatch, discarding file and retrying." >&2
+          rm -f "$$target.part"
+          sleep 30
+          exit 1
+        fi
+    volumes:
+      - ${APP_DATA_DIR}/data/models/checkpoints:/checkpoints

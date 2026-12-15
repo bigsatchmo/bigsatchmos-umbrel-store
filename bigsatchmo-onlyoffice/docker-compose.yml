@@ -2,7 +2,7 @@ version: '3.9'
 services:
   app_proxy:
     environment:
-      APP_HOST: onlyoffice-nextcloud_web_1
+      APP_HOST: bigsatchmo-onlyoffice_web_1
       APP_PORT: 3000
 
   web:

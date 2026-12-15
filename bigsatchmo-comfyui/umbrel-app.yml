@@ -1,0 +1,40 @@
+manifestVersion: 1
+id: bigsatchmo-comfyui
+category: ai
+name: ComfyUI
+version: "cpu-20261207"
+tagline: Node-based AI image generation, running on your CPU
+icon: https://avatars.githubusercontent.com/u/166579949
+description: >-
+  ComfyUI is a powerful, node-based interface for Stable Diffusion image generation.
+
+
+  This build runs entirely on the CPU (no GPU required), so it works on mini PCs like an Intel NUC.
+  Generating an image takes a few minutes, but it runs fully local and private.
+
+
+  On first start the app automatically downloads the DreamShaper XL Lightning model (~7 GB).
+  The download runs in the background – check the app logs for progress.
+  Once it has finished, open the workflow sidebar (press "w") and load
+  "DreamShaper-XL-Lightning", enter your prompt and click "Run".
+
+
+  Recommended settings for this model: 4–8 steps, CFG 2, sampler dpmpp_sde with scheduler karras.
+  Use 1024x1024 for best quality, or 832x832 for faster results.
+
+
+  Additional models can be placed in the app data folder under data/models/checkpoints
+  or installed via the bundled ComfyUI-Manager.
+releaseNotes: ""
+developer: Comfy Org
+website: https://www.comfy.org/
+dependencies: []
+repo: https://github.com/comfyanonymous/ComfyUI
+support: https://github.com/comfyanonymous/ComfyUI/issues
+port: 8188
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: bigsatchmo
+submission: ""
