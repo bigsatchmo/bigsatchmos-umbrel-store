@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bigsatchmo-comfyui
 category: ai
 name: ComfyUI
-version: "cpu-20261207"
+version: "cpu-20261207.1"
 tagline: Node-based AI image generation, running on your CPU
 icon: https://avatars.githubusercontent.com/u/166579949
 description: >-
@@ -96,7 +96,9 @@ description: >-
   Recommandé : 4 à 8 étapes, CFG 2, sampler dpmpp_sde avec scheduler karras, 1024x1024 (ou 832x832 pour des résultats plus rapides).
   Les autres appareils du réseau (par ex. Open WebUI) accèdent à ComfyUI sans connexion via http://<umbrel-ip>:8189.
   N'exposez pas ce port sur Internet.
-releaseNotes: ""
+releaseNotes: >-
+  ComfyUI is now also reachable without login on port 8189, so Open WebUI on another device in your network can use it for image generation.
+  The app description is now also available in German, Italian, Spanish and French.
 developer: Comfy Org
 website: https://www.comfy.org/
 dependencies: []
