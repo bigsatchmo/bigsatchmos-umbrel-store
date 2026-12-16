@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bigsatchmo-comfyui
 category: ai
 name: ComfyUI
-version: "cpu-20261207.9.2"
+version: "cpu-20261207.9.3"
 tagline: Node-based AI image generation, running on your CPU
 icon: https://avatars.githubusercontent.com/u/166579949
 description: >-
@@ -20,7 +20,8 @@ description: >-
 
   - SANA-Sprint-1.6B (recommended): 1024x1024 in 2 steps, about 1.5 minutes – best quality and fastest
 
-  - SANA-Sprint-Img2Img (experimental): changes an uploaded image by prompt with SANA-Sprint, faster than the DreamShaper variant
+  - SANA-Sprint-Img2Img (experimental): changes the style of an uploaded image by prompt (e.g. oil painting), 1024px, about 2 minutes.
+  It keeps colors and lighting close to the original – for changes to the content (e.g. season) use DreamShaper-XL-Img2Img
 
   - DreamShaper-XL-Lightning: 832x832, 4 steps, CFG 2, about 6 minutes – alternative style, supports negative prompts
 
@@ -31,6 +32,7 @@ description: >-
 
 
   The first run after starting the app also loads the model into memory and takes longer.
+  The CPU may look only about half utilized while generating: PyTorch uses the physical cores only. This is normal, more threads were not faster in tests.
   The bundled workflows are refreshed on every app start, so save your own variants under a different name.
   Additional models can be placed in data/models/checkpoints or installed via the bundled ComfyUI-Manager.
 
@@ -54,11 +56,12 @@ description: >-
   Workflow-Leiste öffnen (Taste „w“), einen der mitgelieferten Workflows laden, Prompt eingeben und auf „Run“ klicken.
   Ungefähre Zeiten auf einem Intel Core i3-10110U: „SANA-Sprint-1.6B“ (empfohlen, 1024x1024 in 2 Schritten, ca. 1,5 Minuten – beste Qualität und am schnellsten),
   „DreamShaper-XL-Lightning“ (832x832, 4 Schritte, CFG 2, ca. 6 Minuten – anderer Stil, unterstützt negative Prompts)
-  „SANA-Sprint-Img2Img“ (experimentell, ändert ein hochgeladenes Bild per Prompt mit SANA-Sprint, schneller als die DreamShaper-Variante),
+  „SANA-Sprint-Img2Img“ (experimentell, ändert den Stil eines hochgeladenen Bildes per Prompt, z. B. Ölgemälde, 1024px, ca. 2 Minuten – Farben und Licht bleiben nah am Original, für inhaltliche Änderungen wie die Jahreszeit DreamShaper-XL-Img2Img nutzen),
   „DreamShaper-XL-Img2Img“ (ändert ein hochgeladenes Bild per Prompt, z. B. Stil oder Jahreszeit, ca. 4 Minuten –
   gewünschtes Ergebnis beschreiben statt Anweisung geben; „denoise“ im KSampler bestimmt, wie stark: 0,4 leicht, 0,8 stark)
   und „DreamShaper-8-LCM-Draft“ (512x512, schnelle Entwürfe zum Ausprobieren von Prompts).
   Der erste Lauf nach dem App-Start lädt zusätzlich das Modell in den Speicher und dauert länger.
+  Die CPU wirkt beim Generieren unter Umständen nur etwa zur Hälfte ausgelastet: PyTorch nutzt nur die physischen Kerne. Das ist normal, mehr Threads waren im Test nicht schneller.
   Die mitgelieferten Workflows werden bei jedem App-Start aktualisiert – eigene Varianten unter anderem Namen speichern.
   Andere Geräte im Netzwerk (z. B. Open WebUI) erreichen ComfyUI ohne Login unter http://<umbrel-ip>:8189.
   Diesen Port nicht ins Internet freigeben.
@@ -76,11 +79,12 @@ description: >-
   Apri la barra dei workflow (tasto "w"), carica uno dei workflow inclusi, inserisci il prompt e clicca su "Run".
   Tempi indicativi su un Intel Core i3-10110U: "SANA-Sprint-1.6B" (consigliato, 1024x1024 in 2 passi, circa 1,5 minuti – migliore qualità e più veloce),
   "DreamShaper-XL-Lightning" (832x832, 4 passi, CFG 2, circa 6 minuti – stile alternativo, supporta i prompt negativi)
-  "SANA-Sprint-Img2Img" (sperimentale, modifica un'immagine caricata tramite prompt con SANA-Sprint, più veloce della variante DreamShaper),
+  "SANA-Sprint-Img2Img" (sperimentale, cambia lo stile di un'immagine caricata tramite prompt, ad es. pittura a olio, 1024px, circa 2 minuti – colori e luce restano vicini all'originale, per modifiche al contenuto come la stagione usa DreamShaper-XL-Img2Img),
   "DreamShaper-XL-Img2Img" (modifica un'immagine caricata tramite prompt, ad es. stile o stagione, circa 4 minuti –
   descrivi il risultato desiderato invece di dare un ordine; "denoise" nel KSampler regola l'intensità: 0,4 leggera, 0,8 forte)
   e "DreamShaper-8-LCM-Draft" (512x512, bozze rapide per provare i prompt).
   La prima esecuzione dopo l'avvio dell'app carica anche il modello in memoria e richiede più tempo.
+  Durante la generazione la CPU può sembrare utilizzata solo per circa la metà: PyTorch usa solo i core fisici. È normale, più thread non sono risultati più veloci nei test.
   I workflow inclusi vengono aggiornati a ogni avvio dell'app: salva le tue varianti con un altro nome.
   Gli altri dispositivi della rete (ad es. Open WebUI) raggiungono ComfyUI senza login su http://<umbrel-ip>:8189.
   Non esporre questa porta su Internet.
@@ -98,11 +102,12 @@ description: >-
   Abre la barra de workflows (tecla "w"), carga uno de los workflows incluidos, escribe tu prompt y haz clic en "Run".
   Tiempos aproximados en un Intel Core i3-10110U: "SANA-Sprint-1.6B" (recomendado, 1024x1024 en 2 pasos, unos 1,5 minutos – mejor calidad y el más rápido),
   "DreamShaper-XL-Lightning" (832x832, 4 pasos, CFG 2, unos 6 minutos – estilo alternativo, admite prompts negativos)
-  "SANA-Sprint-Img2Img" (experimental, modifica una imagen subida mediante un prompt con SANA-Sprint, más rápido que la variante DreamShaper),
+  "SANA-Sprint-Img2Img" (experimental, cambia el estilo de una imagen subida mediante un prompt, p. ej. pintura al óleo, 1024px, unos 2 minutos – colores y luz se mantienen cercanos al original, para cambios de contenido como la estación usa DreamShaper-XL-Img2Img),
   "DreamShaper-XL-Img2Img" (modifica una imagen subida mediante un prompt, p. ej. estilo o estación, unos 4 minutos –
   describe el resultado deseado en lugar de dar una orden; "denoise" en el KSampler regula la intensidad: 0,4 leve, 0,8 fuerte)
   y "DreamShaper-8-LCM-Draft" (512x512, borradores rápidos para probar prompts).
   La primera ejecución tras iniciar la app también carga el modelo en memoria y tarda más.
+  Durante la generación, la CPU puede parecer usada solo a la mitad: PyTorch solo usa los núcleos físicos. Es normal, más hilos no fueron más rápidos en las pruebas.
   Los workflows incluidos se actualizan en cada inicio de la app: guarda tus variantes con otro nombre.
   Otros dispositivos de la red (p. ej. Open WebUI) acceden a ComfyUI sin inicio de sesión en http://<umbrel-ip>:8189.
   No expongas este puerto a Internet.
@@ -120,17 +125,18 @@ description: >-
   Ouvrez la barre des workflows (touche « w »), chargez l'un des workflows fournis, saisissez votre prompt et cliquez sur « Run ».
   Temps indicatifs sur un Intel Core i3-10110U : « SANA-Sprint-1.6B » (recommandé, 1024x1024 en 2 étapes, environ 1,5 minute – meilleure qualité et le plus rapide),
   « DreamShaper-XL-Lightning » (832x832, 4 étapes, CFG 2, environ 6 minutes – style alternatif, prend en charge les prompts négatifs)
-  « SANA-Sprint-Img2Img » (expérimental, modifie une image importée à l'aide d'un prompt avec SANA-Sprint, plus rapide que la variante DreamShaper),
+  « SANA-Sprint-Img2Img » (expérimental, change le style d'une image importée à l'aide d'un prompt, par ex. peinture à l'huile, 1024px, environ 2 minutes – couleurs et lumière restent proches de l'original, pour modifier le contenu comme la saison utilisez DreamShaper-XL-Img2Img),
   « DreamShaper-XL-Img2Img » (modifie une image importée à l'aide d'un prompt, par ex. style ou saison, environ 4 minutes –
   décrivez le résultat souhaité plutôt qu'une consigne ; « denoise » dans le KSampler règle l'intensité : 0,4 léger, 0,8 fort)
   et « DreamShaper-8-LCM-Draft » (512x512, brouillons rapides pour tester des prompts).
   La première exécution après le démarrage de l'app charge aussi le modèle en mémoire et prend plus de temps.
+  Pendant la génération, le CPU peut sembler utilisé à moitié seulement : PyTorch n'utilise que les cœurs physiques. C'est normal, davantage de threads n'étaient pas plus rapides lors des tests.
   Les workflows fournis sont mis à jour à chaque démarrage de l'app : enregistrez vos variantes sous un autre nom.
   Les autres appareils du réseau (par ex. Open WebUI) accèdent à ComfyUI sans connexion via http://<umbrel-ip>:8189.
   N'exposez pas ce port sur Internet.
 releaseNotes: >-
-  New experimental SANA-Sprint-Img2Img workflow: change an existing image by prompt with the faster SANA-Sprint model.
-  "denoise" in the KSampler sets how much of the image changes.
+  SANA-Sprint-Img2Img now uses 3 steps with denoise 0.75 for a clearly visible style change (about 2 minutes).
+  The description explains why the CPU may look only half utilized while generating.
 developer: Comfy Org
 website: https://www.comfy.org/
 dependencies: []

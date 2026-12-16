@@ -359,13 +359,13 @@
       "widgets_values": [
         0,
         "randomize",
-        2,
+        3,
         1,
         "scm",
         "sgm_uniform",
-        0.6
+        0.75
       ],
-      "title": "KSampler (denoise = strength of change)"
+      "title": "KSampler (denoise = strength, max 0.75 at 3 steps)"
     },
     {
       "id": 23,
