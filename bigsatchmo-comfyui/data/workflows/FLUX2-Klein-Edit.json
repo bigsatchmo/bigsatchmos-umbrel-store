@@ -321,10 +321,10 @@
       },
       "widgets_values": [
         "lanczos",
-        0.26,
+        0.59,
         16
       ],
-      "title": "Scale to ~512x512 (keeps aspect ratio)"
+      "title": "Scale to ~784x784 (keeps aspect ratio)"
     },
     {
       "id": 8,
