@@ -1,6 +1,6 @@
 {
-  "last_node_id": 19,
-  "last_link_id": 25,
+  "last_node_id": 21,
+  "last_link_id": 27,
   "nodes": [
     {
       "id": 1,
@@ -747,7 +747,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            25
+            26
           ],
           "slot_index": 0
         }
@@ -758,10 +758,85 @@
       "widgets_values": []
     },
     {
+      "id": 20,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        1600,
+        420
+      ],
+      "size": [
+        320,
+        110
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            25
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UpscaleModelLoader"
+      },
+      "widgets_values": [
+        "RealESRGAN_x2.pth"
+      ],
+      "title": "Upscaler (2x, ~40 s)"
+    },
+    {
+      "id": 21,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        1960,
+        260
+      ],
+      "size": [
+        320,
+        110
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 25
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            27
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "widgets_values": [],
+      "title": "Upscale 2x (~1568x1568)"
+    },
+    {
       "id": 19,
       "type": "SaveImage",
       "pos": [
-        1960,
+        2320,
         0
       ],
       "size": [
@@ -769,13 +844,13 @@
         560
       ],
       "flags": {},
-      "order": 18,
+      "order": 20,
       "mode": 0,
       "inputs": [
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 25
+          "link": 27
         }
       ],
       "outputs": [],
@@ -982,7 +1057,23 @@
     ],
     [
       25,
+      20,
+      0,
+      21,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      26,
       17,
+      0,
+      21,
+      1,
+      "IMAGE"
+    ],
+    [
+      27,
+      21,
       0,
       19,
       0,

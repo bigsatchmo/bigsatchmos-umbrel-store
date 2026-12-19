@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bigsatchmo-comfyui
 category: ai
 name: ComfyUI
-version: "cpu-20261207.9.5"
+version: "cpu-20261207.9.6"
 tagline: Node-based AI image generation, running on your CPU
 icon: https://avatars.githubusercontent.com/u/166579949
 description: >-
@@ -23,7 +23,8 @@ description: >-
   - SANA-Sprint-Img2Img (experimental): changes the style of an uploaded image by prompt (e.g. oil painting), 1024px, about 2 minutes.
   It keeps colors and lighting close to the original – for changes to the content (e.g. season) use DreamShaper-XL-Img2Img
 
-  - FLUX2-Klein-Edit (experimental): edits an uploaded image by instruction, e.g. "remove the car" or "make it winter", about 784x784.
+  - FLUX2-Klein-Edit (experimental): edits an uploaded image by instruction, e.g. "remove the car" or "make it winter", at about 784x784,
+  then upscaled 2x to about 1568x1568 with Real-ESRGAN.
   Very slow on a CPU: roughly 20 minutes per image
 
   - FLUX2-Klein-Generate (experimental): FLUX.2 [klein] 4B text-to-image at 512x512, good faces, roughly 5+ minutes
@@ -61,7 +62,7 @@ description: >-
   Workflow-Leiste öffnen (Taste „w“), einen der mitgelieferten Workflows laden, Prompt eingeben und auf „Run“ klicken.
   Ungefähre Zeiten auf einem Intel Core i3-10110U: „SANA-Sprint-1.6B“ (empfohlen, 1024x1024 in 2 Schritten, ca. 1,5 Minuten – beste Qualität und am schnellsten),
   „DreamShaper-XL-Lightning“ (832x832, 4 Schritte, CFG 2, ca. 6 Minuten – anderer Stil, unterstützt negative Prompts)
-  „FLUX2-Klein-Edit“ (experimentell, bearbeitet ein hochgeladenes Bild per Anweisung, z. B. „remove the car“ oder „make it winter“, ca. 784x784, auf der CPU sehr langsam: grob 20 Minuten),
+  „FLUX2-Klein-Edit“ (experimentell, bearbeitet ein hochgeladenes Bild per Anweisung, z. B. „remove the car“ oder „make it winter“, in ca. 784x784, danach mit Real-ESRGAN auf ca. 1568x1568 vergrößert, auf der CPU sehr langsam: grob 20 Minuten),
   „FLUX2-Klein-Generate“ (experimentell, FLUX.2 [klein] 4B Text-zu-Bild in 512x512, gute Gesichter, grob 5+ Minuten),
   „SANA-Sprint-Img2Img“ (experimentell, ändert den Stil eines hochgeladenen Bildes per Prompt, z. B. Ölgemälde, 1024px, ca. 2 Minuten – Farben und Licht bleiben nah am Original, für inhaltliche Änderungen wie die Jahreszeit DreamShaper-XL-Img2Img nutzen),
   „DreamShaper-XL-Img2Img“ (ändert ein hochgeladenes Bild per Prompt, z. B. Stil oder Jahreszeit, ca. 4 Minuten –
@@ -86,7 +87,7 @@ description: >-
   Apri la barra dei workflow (tasto "w"), carica uno dei workflow inclusi, inserisci il prompt e clicca su "Run".
   Tempi indicativi su un Intel Core i3-10110U: "SANA-Sprint-1.6B" (consigliato, 1024x1024 in 2 passi, circa 1,5 minuti – migliore qualità e più veloce),
   "DreamShaper-XL-Lightning" (832x832, 4 passi, CFG 2, circa 6 minuti – stile alternativo, supporta i prompt negativi)
-  "FLUX2-Klein-Edit" (sperimentale, modifica un'immagine caricata tramite istruzioni, ad es. "remove the car" o "make it winter", circa 784x784, molto lento su CPU: circa 20 minuti),
+  "FLUX2-Klein-Edit" (sperimentale, modifica un'immagine caricata tramite istruzioni, ad es. "remove the car" o "make it winter", a circa 784x784, poi ingrandita 2x a circa 1568x1568 con Real-ESRGAN, molto lento su CPU: circa 20 minuti),
   "FLUX2-Klein-Generate" (sperimentale, FLUX.2 [klein] 4B da testo a immagine in 512x512, buoni volti, circa 5+ minuti),
   "SANA-Sprint-Img2Img" (sperimentale, cambia lo stile di un'immagine caricata tramite prompt, ad es. pittura a olio, 1024px, circa 2 minuti – colori e luce restano vicini all'originale, per modifiche al contenuto come la stagione usa DreamShaper-XL-Img2Img),
   "DreamShaper-XL-Img2Img" (modifica un'immagine caricata tramite prompt, ad es. stile o stagione, circa 4 minuti –
@@ -111,7 +112,7 @@ description: >-
   Abre la barra de workflows (tecla "w"), carga uno de los workflows incluidos, escribe tu prompt y haz clic en "Run".
   Tiempos aproximados en un Intel Core i3-10110U: "SANA-Sprint-1.6B" (recomendado, 1024x1024 en 2 pasos, unos 1,5 minutos – mejor calidad y el más rápido),
   "DreamShaper-XL-Lightning" (832x832, 4 pasos, CFG 2, unos 6 minutos – estilo alternativo, admite prompts negativos)
-  "FLUX2-Klein-Edit" (experimental, edita una imagen subida mediante instrucciones, p. ej. "remove the car" o "make it winter", unos 784x784, muy lento en CPU: unos 20 minutos),
+  "FLUX2-Klein-Edit" (experimental, edita una imagen subida mediante instrucciones, p. ej. "remove the car" o "make it winter", a unos 784x784, luego ampliada 2x a unos 1568x1568 con Real-ESRGAN, muy lento en CPU: unos 20 minutos),
   "FLUX2-Klein-Generate" (experimental, FLUX.2 [klein] 4B de texto a imagen en 512x512, buenas caras, unos 5+ minutos),
   "SANA-Sprint-Img2Img" (experimental, cambia el estilo de una imagen subida mediante un prompt, p. ej. pintura al óleo, 1024px, unos 2 minutos – colores y luz se mantienen cercanos al original, para cambios de contenido como la estación usa DreamShaper-XL-Img2Img),
   "DreamShaper-XL-Img2Img" (modifica una imagen subida mediante un prompt, p. ej. estilo o estación, unos 4 minutos –
@@ -136,7 +137,7 @@ description: >-
   Ouvrez la barre des workflows (touche « w »), chargez l'un des workflows fournis, saisissez votre prompt et cliquez sur « Run ».
   Temps indicatifs sur un Intel Core i3-10110U : « SANA-Sprint-1.6B » (recommandé, 1024x1024 en 2 étapes, environ 1,5 minute – meilleure qualité et le plus rapide),
   « DreamShaper-XL-Lightning » (832x832, 4 étapes, CFG 2, environ 6 minutes – style alternatif, prend en charge les prompts négatifs)
-  « FLUX2-Klein-Edit » (expérimental, modifie une image importée par instruction, par ex. « remove the car » ou « make it winter », environ 784x784, très lent sur CPU : environ 20 minutes),
+  « FLUX2-Klein-Edit » (expérimental, modifie une image importée par instruction, par ex. « remove the car » ou « make it winter », en environ 784x784, puis agrandie 2x à environ 1568x1568 avec Real-ESRGAN, très lent sur CPU : environ 20 minutes),
   « FLUX2-Klein-Generate » (expérimental, FLUX.2 [klein] 4B texte vers image en 512x512, bons visages, environ 5+ minutes),
   « SANA-Sprint-Img2Img » (expérimental, change le style d'une image importée à l'aide d'un prompt, par ex. peinture à l'huile, 1024px, environ 2 minutes – couleurs et lumière restent proches de l'original, pour modifier le contenu comme la saison utilisez DreamShaper-XL-Img2Img),
   « DreamShaper-XL-Img2Img » (modifie une image importée à l'aide d'un prompt, par ex. style ou saison, environ 4 minutes –
@@ -148,8 +149,8 @@ description: >-
   Les autres appareils du réseau (par ex. Open WebUI) accèdent à ComfyUI sans connexion via http://<umbrel-ip>:8189.
   N'exposez pas ce port sur Internet.
 releaseNotes: >-
-  FLUX2-Klein-Edit now works at about 784x784 instead of 512x512 for noticeably more detail (roughly 20 minutes per image on a CPU).
-  No new downloads.
+  FLUX2-Klein-Edit now upscales its result 2x with Real-ESRGAN (about 1568x1568 instead of 784x784, adds about 40 seconds).
+  The update downloads the upscale model (about 67 MB).
 developer: Comfy Org
 website: https://www.comfy.org/
 dependencies: []
